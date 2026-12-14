@@ -15,7 +15,7 @@ When Claude (or Codex, Cursor, any agent) works through Smartlead's API, it has 
 | Latest 20 replies with their text | 311.6 KB | 4.3 KB | 73x |
 | **Seven everyday tasks together** | **1,044 KB (~267k tokens)** | **37 KB (~9.5k tokens)** | **28x** |
 
-Measured on one live agency account, 14 December 2026 ([full table](bench/results-2026-12-14.md)). Your numbers depend on your account. Run `python3 bench/bench.py` to measure your own: it is read-only and prints sizes only.
+Measured on one live agency account, 14 December 2026 ([full table](bench/results-2026-12-14.md)). Your numbers depend on your account. Run `python3 bench/bench.py` to measure your own (add `--mcp` to include Smartlead's official MCP server): it is read-only and prints sizes only.
 
 Fewer tokens means cheaper and faster runs. It also means the agent can hold a whole campaign review in one conversation without losing track.
 
@@ -23,7 +23,7 @@ Fewer tokens means cheaper and faster runs. It also means the agent can hold a w
 
 ## Compared with Smartlead's official MCP server
 
-Smartlead's own server already returns compact rows for some tools, and that helps. On the same tasks it came to 729 KB with default options, and 235 KB with every compact option turned on. `sl` came to 36 KB. Its 225 tool descriptions also add about 340 KB for clients that load every tool up front. Details: [docs/FINDINGS.md](docs/FINDINGS.md). You can use both: `sl` for reading and checks, the official server for anything `sl` doesn't cover.
+Smartlead's own server already returns compact rows for some tools, and that helps. On the same seven tasks it came to 732 KB with default options, and 237 KB with every compact option turned on. `sl` came to 39 KB. Its 225 tool descriptions also add about 332 KB for clients that load every tool up front. Details: [docs/FINDINGS.md](docs/FINDINGS.md). You can use both: `sl` for reading and checks, the official server for anything `sl` doesn't cover.
 
 ## Install
 

@@ -47,21 +47,24 @@ Smartlead's own server (`https://mcp.smartlead.ai/mcp`, `smartlead-mcp-server` 1
 | Task | Raw API | Official server, defaults | Official server, compact options | `sl` |
 |---|---:|---:|---:|---:|
 | List all campaigns | 24.9 KB | 3.4 KB | 3.4 KB | 1.2 KB |
-| One campaign: settings, steps, sending accounts | 175.1 KB | 163.8 KB | 35.5 KB (`summary`) | 0.5 KB |
+| One campaign: settings, steps, sending accounts | 174.3 KB | 163.8 KB | 35.5 KB (`summary`) | 0.5 KB |
 | Campaign results | 0.7 KB | 0.8 KB | 0.8 KB | 0.2 KB |
-| 100 leads of a campaign | 129.0 KB | 27.6 KB | 27.6 KB | 10.8 KB |
-| All sending accounts (342) | 400.2 KB | 422.5 KB, 4 calls | 56.9 KB (`summary`), 4 calls | 18.9 KB |
-| Latest 20 replies with their text | 311.6 KB, 21 calls | 17.8 KB, **no reply text** | 110.9 KB (`fetch_message_history`) | 4.3 KB |
-| **Together** | **1,042 KB** | **729 KB** | **235 KB** | **36 KB** |
+| 100 leads of a campaign | 265.6 KB | 27.6 KB | 27.6 KB | 10.0 KB |
+| All sending accounts (342) | 440.4 KB | 422.5 KB, 4 calls | 56.9 KB (`summary`), 4 calls | 21.1 KB |
+| Latest 20 replies with their text | 124.7 KB, 21 calls | 110.9 KB (`fetch_message_history`; without it, no reply text) | 110.9 KB | 4.4 KB |
+| One lead's whole conversation | 3.1 KB | 3.1 KB | 1.7 KB (plain text) | 1.2 KB |
+| **Together** | **1,034 KB** | **732 KB** | **237 KB** | **39 KB** |
+
+Rerun it with `python3 bench/bench.py --mcp` ([our run](../bench/results-2026-12-15-mcp.md)). Sizes vary with the account and the day: the raw lead and reply sizes depend on how long the emails are.
 
 What the server already does well: compact rows for campaigns and leads, `summary` and `fields` options for mailboxes, a plain-text option on message history, and one call (instead of 21) for replies with their history.
 
 What is still costly:
 - **The compact options are off by default.** An agent that doesn't know to ask for `summary` still gets 164 KB for one campaign and 423 KB for the account list.
 - **Replies still have no text unless the whole history comes along.** The inbox rows carry 28 fields, but not what the person said. Asking for the history returns every message in every thread: 111 KB for 20 replies.
-- **The tool list itself is large.** The 225 tool descriptions come to about 340 KB (roughly 85,000 tokens). Clients that load every tool up front pay this before the first question; clients that load tools on demand don't.
+- **The tool list itself is large.** The 225 tool descriptions come to about 332 KB (roughly 85,000 tokens). Clients that load every tool up front pay this before the first question; clients that load tools on demand don't.
 - **Still no bulk lookup by email.** `get_lead_by_email` takes one address per call.
 
-Even with every compact option on, the same tasks are about 6.5 times larger than with `sl`. (One difference in method: `sl`'s campaign view counts sending accounts per tag, while the server lists each account; `sl campaign --accounts` also lists them.)
+Even with every compact option on, the same tasks are about 6 times larger than with `sl`. (One difference in method: `sl`'s campaign view counts sending accounts per tag, while the server lists each account; `sl campaign --accounts` also lists them.)
 
 **Suggested fixes for the server:** make `summary` the default, add the latest reply as plain text to inbox rows, and add a bulk lookup by email. The API fixes above would carry these savings to every other client too.
