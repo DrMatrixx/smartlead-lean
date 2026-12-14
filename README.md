@@ -21,6 +21,10 @@ Fewer tokens means cheaper and faster runs. It also means the agent can hold a w
 
 *Unofficial. Not made or endorsed by Smartlead.*
 
+## Compared with Smartlead's official MCP server
+
+Smartlead's own server already returns compact rows for some tools, and that helps. On the same tasks it came to 729 KB with default options, and 235 KB with every compact option turned on. `sl` came to 36 KB. Its 225 tool descriptions also add about 340 KB for clients that load every tool up front. Details: [docs/FINDINGS.md](docs/FINDINGS.md). You can use both: `sl` for reading and checks, the official server for anything `sl` doesn't cover.
+
 ## Install
 
 **Claude Code plugin** (recommended):
