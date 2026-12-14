@@ -1,0 +1,14 @@
+{
+  "name": "smartlead-lean",
+  "description": "Unofficial, token-lean Smartlead tools for AI agents, by Scooper AI.",
+  "owner": {
+    "name": "Scooper AI"
+  },
+  "plugins": [
+    {
+      "name": "smartlead-lean",
+      "source": "./",
+      "description": "Token-lean Smartlead skill for Claude Code (unofficial)."
+    }
+  ]
+}

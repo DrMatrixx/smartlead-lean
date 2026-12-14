@@ -1,0 +1,10 @@
+{
+  "name": "smartlead-lean",
+  "description": "Lets Claude work in Smartlead while reading about 28x less: campaigns, leads, replies, duplicate and block-list checks, verified imports. Writes are dry runs until you approve; it cannot start a campaign. Unofficial.",
+  "version": "1.0.0",
+  "author": { "name": "Scooper AI", "url": "https://scooperai.com" },
+  "homepage": "https://github.com/DrMatrixx/smartlead-lean",
+  "repository": "https://github.com/DrMatrixx/smartlead-lean",
+  "license": "MIT",
+  "keywords": ["smartlead", "cold-email", "outreach", "token-efficiency"]
+}
