@@ -62,6 +62,6 @@ What is still costly:
 - **The tool list itself is large.** The 225 tool descriptions come to about 340 KB (roughly 85,000 tokens). Clients that load every tool up front pay this before the first question; clients that load tools on demand don't.
 - **Still no bulk lookup by email.** `get_lead_by_email` takes one address per call.
 
-Even with every compact option on, the same tasks are about 6.5 times larger than with `sl`.
+Even with every compact option on, the same tasks are about 6.5 times larger than with `sl`. (One difference in method: `sl`'s campaign view counts sending accounts per tag, while the server lists each account; `sl campaign --accounts` also lists them.)
 
 **Suggested fixes for the server:** make `summary` the default, add the latest reply as plain text to inbox rows, and add a bulk lookup by email. The API fixes above would carry these savings to every other client too.
